@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -55,139 +56,30 @@
             transition: all 0.3s ease;
         }
         .consultation-icon:hover {
-            transform: scale(1.1);
+            transform: scale(1.05);
             box-shadow: 0 10px 25px rgba(30, 64, 175, 0.2);
+        }
+        .problem-solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 768px) {
+            .problem-solution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .problem-side {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-left: 4px solid #ef4444;
+        }
+        .solution-side {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border-left: 4px solid #3b82f6;
         }
     </style>
 </head>
 <body class="min-h-screen bg-white text-gray-800">
-    <!-- Consultation Modal -->
-    <div id="consultationModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div class="p-8">
-                <div class="flex justify-between items-center mb-8">
-                    <div>
-                        <h2 class="text-3xl font-bold text-dark">Ücretsiz Online Ön Görüşme</h2>
-                        <p class="text-gray-600 mt-2">Teklif Cloud'u daha yakından tanıyın, ihtiyaçlarınızı konuşalım</p>
-                    </div>
-                    <button id="closeModal" class="text-gray-400 hover:text-gray-600 text-2xl">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-
-                <form id="consultationForm" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="fullName" class="block text-sm font-medium text-gray-700 mb-2">
-                                Ad Soyad <span class="text-red-500">*</span>
-                            </label>
-                            <input type="text" id="fullName" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
-                                placeholder="Adınız ve soyadınız">
-                        </div>
-                        
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700 mb-2">
-                                E-posta Adresi <span class="text-red-500">*</span>
-                            </label>
-                            <input type="email" id="email" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
-                                placeholder="ornek@firma.com">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">
-                            Telefon (Opsiyonel)
-                        </label>
-                        <input type="tel" id="phone"
-                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
-                            placeholder="+90 (5__) ___ __ __">
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div>
-                            <label for="date" class="block text-sm font-medium text-gray-700 mb-2">
-                                Görüşme Tarihi <span class="text-red-500">*</span>
-                            </label>
-                            <input type="date" id="date" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                        </div>
-                        
-                        <div>
-                            <label for="time" class="block text-sm font-medium text-gray-700 mb-2">
-                                Görüşme Saati <span class="text-red-500">*</span>
-                            </label>
-                            <select id="time" required
-                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                                <option value="">Saat seçin</option>
-                                <option value="09:00">09:00</option>
-                                <option value="10:00">10:00</option>
-                                <option value="11:00">11:00</option>
-                                <option value="14:00">14:00</option>
-                                <option value="15:00">15:00</option>
-                                <option value="16:00">16:00</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-sm font-medium text-gray-700 mb-2">
-                            Görüşme Süresi
-                        </label>
-                        <div class="flex space-x-4">
-                            <label class="flex items-center">
-                                <input type="radio" name="duration" value="15" checked
-                                    class="h-4 w-4 text-primary focus:ring-primary">
-                                <span class="ml-2 text-gray-700">15 dakika</span>
-                            </label>
-                            <label class="flex items-center">
-                                <input type="radio" name="duration" value="30"
-                                    class="h-4 w-4 text-primary focus:ring-primary">
-                                <span class="ml-2 text-gray-700">30 dakika</span>
-                            </label>
-                        </div>
-                    </div>
-
-                    <div class="bg-blue-50 p-4 rounded-lg">
-                        <div class="flex items-center">
-                            <i class="fas fa-video text-primary text-xl mr-3"></i>
-                            <div>
-                                <p class="font-medium text-dark">Görüntülü Görüşme (Google Meet / Zoom)</p>
-                                <p class="text-sm text-gray-600 mt-1">Seçtiğiniz tarih ve saatte görüşme linki e-posta ile gönderilecektir</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="successMessage" class="hidden bg-green-50 border border-green-200 rounded-lg p-4">
-                        <div class="flex items-center">
-                            <i class="fas fa-check-circle text-green-500 text-xl mr-3"></i>
-                            <div>
-                                <p class="font-medium text-green-800">Talebiniz başarıyla alındı!</p>
-                                <p class="text-sm text-green-700 mt-1">Görüşme detayları e-posta adresinize iletilecektir.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="errorMessage" class="hidden bg-red-50 border border-red-200 rounded-lg p-4">
-                        <div class="flex items-center">
-                            <i class="fas fa-exclamation-circle text-red-500 text-xl mr-3"></i>
-                            <div>
-                                <p class="font-medium text-red-800">Bir hata oluştu!</p>
-                                <p class="text-sm text-red-700 mt-1" id="errorText">Lütfen tekrar deneyin.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <button type="submit" id="submitButton"
-                        class="w-full bg-primary text-white font-semibold py-4 rounded-lg hover:bg-secondary transition-colors text-lg">
-                        Ücretsiz Ön Görüşme Planla
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- Header & Navigation -->
     <header class="sticky top-0 z-40 bg-white shadow-sm">
         <nav class="container mx-auto px-4 py-4">
@@ -207,10 +99,10 @@
                     <a href="#pricing" class="nav-link text-gray-600 hover:text-primary font-medium">Fiyatlandırma</a>
                     <a href="#faq" class="nav-link text-gray-600 hover:text-primary font-medium">SSS</a>
                     <a href="#contact" class="nav-link text-gray-600 hover:text-primary font-medium">İletişim</a>
-                    <button id="consultationNav" class="text-primary font-medium hover:text-secondary flex items-center">
+                    <a href="https://calendly.com/teklifcloud-info/30min" target="_blank" class="text-primary font-medium hover:text-secondary flex items-center consultation-icon">
                         <i class="fas fa-video mr-2"></i>
-                        Ön Görüşme
-                    </button>
+                        Ücretsiz Ön Görüşme
+                    </a>
                 </div>
                 
                 <div class="flex items-center space-x-4">
@@ -219,10 +111,10 @@
                     </button>
                     
                     <!-- Consultation Icon Button -->
-                    <button id="consultationButton" class="consultation-icon px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-lg flex items-center space-x-2 hover:shadow-lg transition-all">
+                    <a href="https://calendly.com/teklifcloud-info/30min" target="_blank" class="consultation-icon px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-medium rounded-lg flex items-center space-x-2 hover:shadow-lg transition-all">
                         <i class="fas fa-video"></i>
                         <span>Ücretsiz Online Ön Görüşme</span>
-                    </button>
+                    </a>
                     
                     <!-- Mobile Menu Button -->
                     <button id="mobile-menu-button" class="md:hidden text-gray-600">
@@ -240,10 +132,10 @@
                     <a href="#pricing" class="nav-link text-gray-600 hover:text-primary font-medium py-2">Fiyatlandırma</a>
                     <a href="#faq" class="nav-link text-gray-600 hover:text-primary font-medium py-2">SSS</a>
                     <a href="#contact" class="nav-link text-gray-600 hover:text-primary font-medium py-2">İletişim</a>
-                    <button id="mobile-consultation" class="text-left px-4 py-2 text-primary font-medium hover:text-secondary flex items-center">
+                    <a href="https://calendly.com/teklifcloud-info/30min" target="_blank" class="text-left px-4 py-2 text-primary font-medium hover:text-secondary flex items-center">
                         <i class="fas fa-video mr-2"></i>
-                        Ön Görüşme
-                    </button>
+                        Ücretsiz Ön Görüşme
+                    </a>
                     <button id="mobile-secondary-cta" class="text-left px-4 py-2 text-primary font-medium hover:text-secondary">
                         Örnek Excel Çıktısını Gör
                     </button>
@@ -266,30 +158,149 @@
                         <span class="font-medium text-dark">Zaman kazanın, hata oranını düşürün, verimliliği artırın.</span>
                     </p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                        <button id="hero-consultation" class="consultation-icon px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg flex items-center justify-center space-x-2 hover:shadow-lg transition-all text-lg">
+                        <a href="https://calendly.com/teklifcloud-info/30min" target="_blank" class="consultation-icon px-8 py-4 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg flex items-center justify-center space-x-2 hover:shadow-lg transition-all text-lg">
                             <i class="fas fa-video"></i>
                             <span>Ücretsiz Online Ön Görüşme</span>
-                        </button>
+                        </a>
                         <button id="hero-secondary-cta" class="px-8 py-4 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-blue-50 transition-colors text-lg">
                             Örnek Excel Çıktısını Gör
                         </button>
-                    </div>
-                    <div class="mt-12">
-                        <img src="https://picsum.photos/800/400?random=1" alt="Teklif Cloud Dashboard Örneği" class="rounded-xl shadow-2xl mx-auto" loading="lazy">
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Benefits Section -->
+        <!-- Problem & Solution Section -->
         <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
+                    Sorun & Çözüm
+                </h2>
+                
+                <div class="problem-solution-grid max-w-6xl mx-auto">
+                    <!-- Problem Side -->
+                    <div class="problem-side p-8 rounded-xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-exclamation-triangle text-red-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark">Sorun</h3>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-red-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-envelope text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Dağınık E-postalar</h4>
+                                    <p class="text-gray-700">Tedarikçilerden gelen teklifler farklı e-postalarda, takip zor</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-red-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-file-excel text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Excel Karmaşası</h4>
+                                    <p class="text-gray-700">Manuel Excel girişleri, hatalar ve versiyon karışıklığı</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-red-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-clock text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Manuel Teklif Takibi</h4>
+                                    <p class="text-gray-700">Her teklifi tek tek takip etmek, zaman kaybı ve stres</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-red-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-hourglass-half text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Zaman Kaybı</h4>
+                                    <p class="text-gray-700">Teklif toplama ve karşılaştırma süreçleri çok zaman alıyor</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Solution Side -->
+                    <div class="solution-side p-8 rounded-xl">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-check-circle text-blue-600 text-2xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark">Çözüm</h3>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-cloud text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Bulut Tabanlı Otomatik Toplama</h4>
+                                    <p class="text-gray-700">Tüm teklifler otomatik olarak bulutta toplanır ve düzenlenir</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-table text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Düzenli Excel Çıktısı</h4>
+                                    <p class="text-gray-700">Standartlaştırılmış Excel formatında otomatik raporlama</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-stopwatch text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Zaman Tasarrufu</h4>
+                                    <p class="text-gray-700">Haftalık 10+ saat tasarruf, daha hızlı karar alma</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start">
+                                <div class="w-8 h-8 bg-blue-200 rounded-full flex items-center justify-center mr-4 mt-1">
+                                    <i class="fas fa-chart-line text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-dark mb-1">Kontrol ve Şeffaflık</h4>
+                                    <p class="text-gray-700">Tüm süreçler takip edilebilir, raporlanabilir ve şeffaf</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-12">
+                    <p class="text-gray-600 max-w-2xl mx-auto">
+                        Teklif Cloud, satınalma süreçlerinizi dijitalleştirerek verimliliği artırır ve 
+                        operasyonel maliyetleri düşürür.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section class="py-16 bg-gray-50">
             <div class="container mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
                     Neden Teklif Cloud?
                 </h2>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                     <!-- Benefit 1 -->
-                    <div class="bg-light p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                         <div class="w-14 h-14 bg-primary/10 rounded-lg flex items-center justify-center mb-6">
                             <i class="fas fa-robot text-primary text-2xl"></i>
                         </div>
@@ -300,7 +311,7 @@
                     </div>
                     
                     <!-- Benefit 2 -->
-                    <div class="bg-light p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                         <div class="w-14 h-14 bg-accent/10 rounded-lg flex items-center justify-center mb-6">
                             <i class="fas fa-cloud text-accent text-2xl"></i>
                         </div>
@@ -311,7 +322,7 @@
                     </div>
                     
                     <!-- Benefit 3 -->
-                    <div class="bg-light p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                    <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                         <div class="w-14 h-14 bg-secondary/10 rounded-lg flex items-center justify-center mb-6">
                             <i class="fas fa-file-excel text-secondary text-2xl"></i>
                         </div>
@@ -325,7 +336,7 @@
         </section>
 
         <!-- How It Works Section -->
-        <section id="how-it-works" class="py-16 bg-gray-50">
+        <section id="how-it-works" class="py-16 bg-white">
             <div class="container mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-4">
                     Nasıl Çalışır?
@@ -336,7 +347,7 @@
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                     <!-- Step 1 -->
-                    <div class="step-card bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div class="step-card bg-gray-50 p-8 rounded-xl shadow-sm text-center">
                         <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
                             1
                         </div>
@@ -347,7 +358,7 @@
                     </div>
                     
                     <!-- Step 2 -->
-                    <div class="step-card bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div class="step-card bg-gray-50 p-8 rounded-xl shadow-sm text-center">
                         <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
                             2
                         </div>
@@ -358,7 +369,7 @@
                     </div>
                     
                     <!-- Step 3 -->
-                    <div class="step-card bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div class="step-card bg-gray-50 p-8 rounded-xl shadow-sm text-center">
                         <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
                             3
                         </div>
@@ -369,7 +380,7 @@
                     </div>
                     
                     <!-- Step 4 -->
-                    <div class="step-card bg-white p-8 rounded-xl shadow-sm text-center">
+                    <div class="step-card bg-gray-50 p-8 rounded-xl shadow-sm text-center">
                         <div class="w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-6">
                             4
                         </div>
@@ -383,7 +394,7 @@
         </section>
 
         <!-- Features Section -->
-        <section id="features" class="py-16 bg-white">
+        <section id="features" class="py-16 bg-gray-50">
             <div class="container mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
                     Özellikler
@@ -391,7 +402,7 @@
                 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <!-- Feature 1 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
                             <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
                             <div>
@@ -404,7 +415,7 @@
                     </div>
                     
                     <!-- Feature 2 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
                             <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
                             <div>
@@ -417,7 +428,7 @@
                     </div>
                     
                     <!-- Feature 3 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
                             <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
                             <div>
@@ -430,7 +441,7 @@
                     </div>
                     
                     <!-- Feature 4 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
                             <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
                             <div>
@@ -443,7 +454,7 @@
                     </div>
                     
                     <!-- Feature 5 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
                             <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
                             <div>
@@ -456,703 +467,5 @@
                     </div>
                     
                     <!-- Feature 6 -->
-                    <div class="feature-card bg-light p-8 rounded-xl">
+                    <div class="feature-card bg-white p-8 rounded-xl">
                         <div class="flex items-start mb-4">
-                            <i class="fas fa-check-circle text-primary text-xl mt-1 mr-4"></i>
-                            <div>
-                                <h3 class="text-xl font-bold text-dark mb-2">API Entegrasyonu</h3>
-                                <p class="text-gray-600">
-                                    Mevcut ERP/CRM sistemlerinizle entegre çalışma imkanı
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Pricing Section -->
-        <section id="pricing" class="py-16 bg-gray-50">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-4">
-                    Fiyatlandırma
-                </h2>
-                <p class="text-gray-600 text-center mb-12 max-w-2xl mx-auto">
-                    İhtiyacınıza uygun, şeffaf fiyatlandırma seçenekleri
-                </p>
-                
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-                    <!-- Plan 1 -->
-                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
-                        <div class="text-center mb-8">
-                            <h3 class="text-2xl font-bold text-dark mb-2">Temel</h3>
-                            <div class="flex items-baseline justify-center mb-4">
-                                <span class="text-4xl font-bold text-dark">$499</span>
-                                <span class="text-gray-600 ml-2">tek seferlik</span>
-                            </div>
-                            <p class="text-gray-600">+ $50/ay bakım ücreti</p>
-                        </div>
-                        
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>500 teklif/ay işleme</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>5GB bulut depolama</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>E-posta entegrasyonu</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Temel Excel şablonları</span>
-                            </li>
-                        </ul>
-                        
-                        <button class="w-full py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-blue-50 transition-colors">
-                            Başlayın
-                        </button>
-                    </div>
-                    
-                    <!-- Plan 2 (Popular) -->
-                    <div class="pricing-card-popular bg-white p-8 rounded-2xl shadow-2xl border-2 border-primary">
-                        <div class="text-center mb-8">
-                            <div class="inline-block bg-primary text-white px-4 py-1 rounded-full text-sm font-semibold mb-4">
-                                En Popüler
-                            </div>
-                            <h3 class="text-2xl font-bold text-dark mb-2">Profesyonel</h3>
-                            <div class="flex items-baseline justify-center mb-4">
-                                <span class="text-4xl font-bold text-dark">$999</span>
-                                <span class="text-gray-600 ml-2">tek seferlik</span>
-                            </div>
-                            <p class="text-gray-600">+ $50/ay bakım ücreti</p>
-                        </div>
-                        
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>2000 teklif/ay işleme</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>20GB bulut depolama</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Gelişmiş AI sınıflandırma</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Özel Excel şablonları</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>API erişimi</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Öncelikli destek</span>
-                            </li>
-                        </ul>
-                        
-                        <button class="w-full py-3 bg-primary text-white font-semibold rounded-lg hover:bg-secondary transition-colors">
-                            Başlayın
-                        </button>
-                    </div>
-                    
-                    <!-- Plan 3 -->
-                    <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-200">
-                        <div class="text-center mb-8">
-                            <h3 class="text-2xl font-bold text-dark mb-2">Kurumsal</h3>
-                            <div class="mb-4">
-                                <span class="text-2xl font-bold text-dark">Özel Fiyatlandırma</span>
-                            </div>
-                            <p class="text-gray-600">İhtiyaçlarınıza özel çözüm</p>
-                        </div>
-                        
-                        <ul class="space-y-4 mb-8">
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Sınırsız teklif işleme</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>100GB+ bulut depolama</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Tam özelleştirme</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>On-premise seçeneği</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>7/24 öncelikli destek</span>
-                            </li>
-                            <li class="flex items-center">
-                                <i class="fas fa-check text-accent mr-3"></i>
-                                <span>Özel eğitim ve danışmanlık</span>
-                            </li>
-                        </ul>
-                        
-                        <button class="w-full py-3 border-2 border-primary text-primary font-semibold rounded-lg hover:bg-blue-50 transition-colors">
-                            İletişime Geçin
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="text-center mt-12">
-                    <p class="text-gray-600">Tüm planlar KVKK uyumludur. 14 gün ücretsiz deneme imkanı.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials Section -->
-        <section class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
-                    Müşterilerimiz Ne Diyor?
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                    <!-- Testimonial 1 -->
-                    <div class="testimonial-card p-8 rounded-2xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
-                                <i class="fas fa-user text-primary"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark">Ahmet Yılmaz</h4>
-                                <p class="text-gray-600 text-sm">Satınalma Müdürü • ABC Otomotiv</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-700 italic">
-                            "Aylık 500'den fazla teklifi manuel işlemekten kurtuldum. Teklif Cloud sayesinde %70 zaman tasarrufu sağladık. Excel aktarım özelliği harika!"
-                        </p>
-                    </div>
-                    
-                    <!-- Testimonial 2 -->
-                    <div class="testimonial-card p-8 rounded-2xl">
-                        <div class="flex items-center mb-6">
-                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mr-4">
-                                <i class="fas fa-user text-primary"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-dark">Zeynep Kaya</h4>
-                                <p class="text-gray-600 text-sm">Tedarik Zinciri Uzmanı • XYZ Metal</p>
-                            </div>
-                        </div>
-                        <p class="text-gray-700 italic">
-                            "PDF tekliflerini otomatik okuma özelliği işimizi çok kolaylaştırdı. Hata oranımız %95 azaldı. Kesinlikle her satınalma departmanına tavsiye ederim."
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Trust & Security Section -->
-        <section class="py-16 bg-gray-50">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
-                    Güven ve Güvenlik
-                </h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-shield-alt text-green-600 text-2xl"></i>
-                        </div>
-                        <h3 class="font-bold text-dark mb-2">KVKK Uyumlu</h3>
-                        <p class="text-gray-600 text-sm">Kişisel verileriniz 6698 sayılı kanuna uygun işlenir</p>
-                    </div>
-                    
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-lock text-blue-600 text-2xl"></i>
-                        </div>
-                        <h3 class="font-bold text-dark mb-2">SSL Şifreleme</h3>
-                        <p class="text-gray-600 text-sm">Tüm veri transferleri 256-bit SSL ile korunur</p>
-                    </div>
-                    
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-database text-purple-600 text-2xl"></i>
-                        </div>
-                        <h3 class="font-bold text-dark mb-2">Veri Güvenliği</h3>
-                        <p class="text-gray-600 text-sm">Günlük yedekleme ve felaket kurtarma planı</p>
-                    </div>
-                    
-                    <div class="text-center">
-                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                            <i class="fas fa-user-shield text-red-600 text-2xl"></i>
-                        </div>
-                        <h3 class="font-bold text-dark mb-2">Erişim Kontrolü</h3>
-                        <p class="text-gray-600 text-sm">Detaylı kullanıcı yetkilendirme ve izin yönetimi</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section id="faq" class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
-                    Sıkça Sorulan Sorular
-                </h2>
-                
-                <div class="max-w-3xl mx-auto space-y-6">
-                    <!-- FAQ 1 -->
-                    <div class="border border-gray-200 rounded-lg p-6">
-                        <button class="faq-question w-full text-left flex justify-between items-center">
-                            <h3 class="text-lg font-semibold text-dark">Hangi dosya formatlarını destekliyorsunuz?</h3>
-                            <i class="fas fa-chevron-down text-gray-400"></i>
-                        </button>
-                        <div class="faq-answer mt-4 hidden">
-                            <p class="text-gray-600">PDF, Word (.doc, .docx), Excel (.xls, .xlsx), e-posta (.eml, .msg) ve görüntü dosyaları (.jpg, .png) desteklenmektedir. AI teknolojimiz bu formatlardaki teklifleri otomatik olarak okuyabilir.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- FAQ 2 -->
-                    <div class="border border-gray-200 rounded-lg p-6">
-                        <button class="faq-question w-full text-left flex justify-between items-center">
-                            <h3 class="text-lg font-semibold text-dark">Verilerim nerede saklanıyor?</h3>
-                            <i class="fas fa-chevron-down text-gray-400"></i>
-                        </button>
-                        <div class="faq-answer mt-4 hidden">
-                            <p class="text-gray-600">Verileriniz Türkiye'de bulunan Tier-3 veri merkezlerinde saklanır. Tüm veri transferleri SSL şifreleme ile korunur ve KVKK'ya uygun şekilde işlenir.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- FAQ 3 -->
-                    <div class="border border-gray-200 rounded-lg p-6">
-                        <button class="faq-question w-full text-left flex justify-between items-center">
-                            <h3 class="text-lg font-semibold text-dark">Deneme süresi var mı?</h3>
-                            <i class="fas fa-chevron-down text-gray-400"></i>
-                        </button>
-                        <div class="faq-answer mt-4 hidden">
-                            <p class="text-gray-600">Evet, 14 gün ücretsiz deneme imkanı sunuyoruz. Deneme süresince tüm özellikleri kullanabilirsiniz. Kredi kartı bilgisi gerektirmez.</p>
-                        </div>
-                    </div>
-                    
-                    <!-- FAQ 4 -->
-                    <div class="border border-gray-200 rounded-lg p-6">
-                        <button class="faq-question w-full text-left flex justify-between items-center">
-                            <h3 class="text-lg font-semibold text-dark">ERP sistemimle entegre edebilir miyim?</h3>
-                            <i class="fas fa-chevron-down text-gray-400"></i>
-                        </button>
-                        <div class="faq-answer mt-4 hidden">
-                            <p class="text-gray-600">Evet, REST API'miz sayesinde mevcut ERP veya CRM sistemlerinizle entegre çalışabilirsiniz. Kurumsal planlarda özel entegrasyon desteği de sunuyoruz.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Consultation CTA Section -->
-        <section class="py-16 bg-gradient-to-r from-primary to-secondary">
-            <div class="container mx-auto px-4">
-                <div class="max-w-4xl mx-auto text-center text-white">
-                    <h2 class="text-3xl md:text-4xl font-bold mb-6">
-                        Teklif Cloud'u Keşfetmek İster misiniz?
-                    </h2>
-                    <p class="text-xl mb-8 opacity-90">
-                        Ücretsiz online ön görüşme ile ihtiyaçlarınızı konuşalım, size özel çözüm önerelim.
-                        <br>
-                        Satış baskısı yok - sadece tanışma ve bilgilendirme.
-                    </p>
-                    <button id="bottom-consultation" class="consultation-icon px-8 py-4 bg-white text-primary font-semibold rounded-lg flex items-center justify-center space-x-2 hover:shadow-xl transition-all text-lg mx-auto">
-                        <i class="fas fa-video"></i>
-                        <span>Ücretsiz Online Ön Görüşme Planla</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-16 bg-white">
-            <div class="container mx-auto px-4">
-                <h2 class="text-3xl md:text-4xl font-bold text-center text-dark mb-12">
-                    İletişim
-                </h2>
-                
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-                    <!-- Contact Info -->
-                    <div>
-                        <h3 class="text-2xl font-bold text-dark mb-6">Bize Ulaşın</h3>
-                        
-                        <div class="space-y-6">
-                            <div class="flex items-start">
-                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
-                                    <i class="fas fa-envelope text-primary"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-dark">E-posta</h4>
-                                    <p class="text-gray-600">info@teklifcloud.com</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
-                                    <i class="fab fa-linkedin text-primary"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-dark">LinkedIn</h4>
-                                    <p class="text-gray-600">linkedin.com/company/teklifcloud</p>
-                                </div>
-                            </div>
-                            
-                            <div class="flex items-start">
-                                <div class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-4">
-                                    <i class="fas fa-phone text-primary"></i>
-                                </div>
-                                <div>
-                                    <h4 class="font-bold text-dark">Telefon</h4>
-                                    <p class="text-gray-600">+90 (212) 123 45 67</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-12">
-                            <h4 class="font-bold text-dark mb-4">Çalışma Saatleri</h4>
-                            <p class="text-gray-600">Pazartesi - Cuma: 09:00 - 18:00</p>
-                            <p class="text-gray-600">Cumartesi - Pazar: Kapalı</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Contact Form -->
-                    <div>
-                        <h3 class="text-2xl font-bold text-dark mb-6">Mesaj Gönderin</h3>
-                        
-                        <form class="space-y-6">
-                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Adınız</label>
-                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                                </div>
-                                
-                                <div>
-                                    <label class="block text-sm font-medium text-gray-700 mb-2">Soyadınız</label>
-                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                                </div>
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">E-posta</label>
-                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Konu</label>
-                                <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent">
-                            </div>
-                            
-                            <div>
-                                <label class="block text-sm font-medium text-gray-700 mb-2">Mesajınız</label>
-                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"></textarea>
-                            </div>
-                            
-                            <button type="submit" class="w-full py-3 bg-primary text-white font-semibold rounded-lg hover:bg-secondary transition-colors">
-                                Mesaj Gönder
-                            </button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white py-12">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-                <div>
-                    <div class="flex items-center space-x-2 mb-6">
-                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
-                            <i class="fas fa-cloud text-primary text-xl"></i>
-                        </div>
-                        <span class="text-xl font-bold">Teklif Cloud</span>
-                    </div>
-                    <p class="text-gray-400">
-                        Satınalma tekliflerinizi AI destekli otomasyonla yönetin. Zaman kazanın, verimliliği artırın.
-                    </p>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-6">Hızlı Bağlantılar</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#home" class="text-gray-400 hover:text-white">Ana Sayfa</a></li>
-                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white">Nasıl Çalışır</a></li>
-                        <li><a href="#features" class="text-gray-400 hover:text-white">Özellikler</a></li>
-                        <li><a href="#pricing" class="text-gray-400 hover:text-white">Fiyatlandırma</a></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-6">Kaynaklar</h4>
-                    <ul class="space-y-3">
-                        <li><a href="#faq" class="text-gray-400 hover:text-white">SSS</a></li>
-                        <li><a href="#contact" class="text-gray-400 hover:text-white">İletişim</a></li>
-                        <li><button id="footer-consultation" class="text-gray-400 hover:text-white text-left">Ön Görüşme</button></li>
-                        <li><button class="text-gray-400 hover:text-white text-left">KVKK Aydınlatma Metni</button></li>
-                    </ul>
-                </div>
-                
-                <div>
-                    <h4 class="text-lg font-bold mb-6">Bizi Takip Edin</h4>
-                    <div class="flex space-x-4 mb-6">
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-blue-500">
-                            <i class="fab fa-twitter"></i>
-                        </a>
-                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-pink-600">
-                            <i class="fab fa-instagram"></i>
-                        </a>
-                    </div>
-                    <p class="text-gray-400 text-sm">
-                        © 2024 Teklif Cloud. Tüm hakları saklıdır.
-                    </p>
-                </div>
-            </div>
-            
-            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400 text-sm">
-                <p>KVKK uyumludur • SSL sertifikalı • Türkiye veri merkezi</p>
-            </div>
-        </div>
-    </footer>
-    
-    <script>
-        // Define data at the beginning
-        const consultationData = {
-            "formFields": [
-                { "id": "fullName", "label": "Ad Soyad", "required": true },
-                { "id": "email", "label": "E-posta", "required": true },
-                { "id": "phone", "label": "Telefon", "required": false }
-            ],
-            "timeSlots": [
-                "09:00", "10:00", "11:00", "14:00", "15:00", "16:00"
-            ],
-            "durations": [
-                { "value": "15", "label": "15 dakika" },
-                { "value": "30", "label": "30 dakika" }
-            ]
-        };
-
-        // Modal functionality
-        const consultationModal = document.getElementById('consultationModal');
-        const consultationForm = document.getElementById('consultationForm');
-        const successMessage = document.getElementById('successMessage');
-        const errorMessage = document.getElementById('errorMessage');
-        const errorText = document.getElementById('errorText');
-        const submitButton = document.getElementById('submitButton');
-        
-        // Open modal buttons
-        const openModalButtons = [
-            'consultationButton',
-            'consultationNav',
-            'hero-consultation',
-            'bottom-consultation',
-            'footer-consultation',
-            'mobile-consultation'
-        ];
-        
-        // Close modal button
-        document.getElementById('closeModal').addEventListener('click', () => {
-            consultationModal.classList.add('hidden');
-        });
-        
-        // Close modal when clicking outside
-        consultationModal.addEventListener('click', (e) => {
-            if (e.target === consultationModal) {
-                consultationModal.classList.add('hidden');
-            }
-        });
-        
-        // Open modal for all consultation buttons
-        openModalButtons.forEach(buttonId => {
-            const button = document.getElementById(buttonId);
-            if (button) {
-                button.addEventListener('click', () => {
-                    consultationModal.classList.remove('hidden');
-                    // Set minimum date to today
-                    const today = new Date().toISOString().split('T')[0];
-                    document.getElementById('date').min = today;
-                });
-            }
-        });
-        
-        // Function to send email notification
-        async function sendEmailNotification(formData) {
-            try {
-                const emailData = {
-                    to: "info@teklifcloud.com",
-                    subject: "Yeni Ön Görüşme Talebi - Teklif Cloud",
-                    html: `
-                        <h2>Yeni Ön Görüşme Talebi</h2>
-                        <p><strong>Ad Soyad:</strong> ${formData.fullName}</p>
-                        <p><strong>E-posta:</strong> ${formData.email}</p>
-                        <p><strong>Telefon:</strong> ${formData.phone || "Belirtilmemiş"}</p>
-                        <p><strong>Görüşme Tarihi:</strong> ${formData.date}</p>
-                        <p><strong>Görüşme Saati:</strong> ${formData.time}</p>
-                        <p><strong>Görüşme Süresi:</strong> ${formData.duration} dakika</p>
-                        <p><strong>Görüşme Tipi:</strong> Ücretsiz Online Ön Görüşme (Google Meet / Zoom)</p>
-                        <p><strong>Talep Tarihi:</strong> ${new Date().toLocaleString('tr-TR')}</p>
-                    `
-                };
-                
-                // Using EmailJS for email sending (you'll need to set up EmailJS account)
-                // This is a placeholder implementation
-                // In production, you would use a real email service
-                
-                // Simulate API call
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                
-                // For demo purposes, we'll log the email data
-                console.log("E-posta gönderiliyor:", emailData);
-                
-                return { success: true, message: "E-posta başarıyla gönderildi" };
-            } catch (error) {
-                console.error("E-posta gönderme hatası:", error);
-                return { success: false, message: "E-posta gönderilirken bir hata oluştu" };
-            }
-        }
-        
-        // Form submission
-        consultationForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            // Disable submit button
-            submitButton.disabled = true;
-            submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Gönderiliyor...';
-            
-            // Get form data
-            const formData = {
-                fullName: document.getElementById('fullName').value,
-                email: document.getElementById('email').value,
-                phone: document.getElementById('phone').value || "Belirtilmemiş",
-                date: document.getElementById('date').value,
-                time: document.getElementById('time').value,
-                duration: document.querySelector('input[name="duration"]:checked').value,
-                meetingType: "Ücretsiz Online Ön Görüşme (Google Meet / Zoom)",
-                submissionTime: new Date().toLocaleString('tr-TR')
-            };
-            
-            // Validate form
-            if (!formData.fullName || !formData.email || !formData.date || !formData.time) {
-                errorText.textContent = "Lütfen tüm zorunlu alanları doldurun.";
-                errorMessage.classList.remove('hidden');
-                successMessage.classList.add('hidden');
-                
-                submitButton.disabled = false;
-                submitButton.textContent = "Ücretsiz Ön Görüşme Planla";
-                return;
-            }
-            
-            try {
-                // Send email notification
-                const emailResult = await sendEmailNotification(formData);
-                
-                if (emailResult.success) {
-                    // Show success message
-                    successMessage.classList.remove('hidden');
-                    errorMessage.classList.add('hidden');
-                    
-                    // Reset form after 3 seconds
-                    setTimeout(() => {
-                        consultationForm.reset();
-                        successMessage.classList.add('hidden');
-                        consultationModal.classList.add('hidden');
-                        
-                        // Show thank you alert
-                        alert("Talebiniz başarıyla alındı! Görüşme detayları e-posta adresinize iletilecektir.");
-                    }, 3000);
-                } else {
-                    throw new Error(emailResult.message);
-                }
-            } catch (error) {
-                // Show error message
-                errorText.textContent = "E-posta gönderilirken bir hata oluştu. Lütfen daha sonra tekrar deneyin.";
-                errorMessage.classList.remove('hidden');
-                successMessage.classList.add('hidden');
-                
-                // Re-enable submit button
-                submitButton.disabled = false;
-                submitButton.textContent = "Ücretsiz Ön Görüşme Planla";
-            }
-        });
-        
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-button').addEventListener('click', () => {
-            const mobileMenu = document.getElementById('mobile-menu');
-            mobileMenu.classList.toggle('hidden');
-        });
-        
-        // FAQ functionality
-        document.querySelectorAll('.faq-question').forEach(button => {
-            button.addEventListener('click', () => {
-                const answer = button.nextElementSibling;
-                const icon = button.querySelector('i');
-                
-                answer.classList.toggle('hidden');
-                icon.classList.toggle('fa-chevron-down');
-                icon.classList.toggle('fa-chevron-up');
-            });
-        });
-        
-        // Navigation smooth scroll
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if (targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if (targetElement) {
-                    // Close mobile menu if open
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    mobileMenu.classList.add('hidden');
-                    
-                    // Scroll to target
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-        
-        // Set minimum date for consultation form
-        window.addEventListener('load', () => {
-            const today = new Date().toISOString().split('T')[0];
-            const dateInput = document.getElementById('date');
-            if (dateInput) {
-                dateInput.min = today;
-            }
-        });
-        
-        // Secondary CTA functionality
-        const secondaryCtaButtons = [
-            'secondary-cta',
-            'hero-secondary-cta',
-            'mobile-secondary-cta'
-        ];
-        
-        secondaryCtaButtons.forEach(buttonId => {
-            const button = document.getElementById(buttonId);
-            if (button) {
-                button.addEventListener('click', () => {
-                    alert("Örnek Excel çıktısı e-posta adresinize gönderilecektir. Lütfen e-posta adresinizi giriniz.");
-                    // In a real application, you would show a form to collect email
-                });
-            }
-        });
-    </script>
-</body>
-</html>
